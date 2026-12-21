@@ -17,20 +17,22 @@ jobs:
           mkdir -p /tmp/tools/banner_out /tmp/tools/makerom_out
           GH="https://github.com"
           curl -fsSL -o /tmp/tools/bannertool.tar.gz \
-            "${GH}/carstene1ns/3ds-bannertool/releases/latest/download/bannertool-1.2.3-linux.tar.gz"
+            "${GH}/carstene1ns/3ds-bannertool/releases/download/1.2.3/bannertool-1.2.3-linux.tar.gz"
           tar -xzf /tmp/tools/bannertool.tar.gz -C /tmp/tools/banner_out
           find /tmp/tools/banner_out -name bannertool -type f -exec cp {} "$DEVKITARM/bin/bannertool" \;
           curl -fsSL -o /tmp/tools/makerom.zip \
-            "${GH}/3DSGuy/Project_CTR/releases/latest/download/makerom-v0.19.0-ubuntu_x86_64.zip"
+            "${GH}/3DSGuy/Project_CTR/releases/download/makerom-v0.19.0/makerom-v0.19.0-ubuntu_x86_64.zip"
           unzip -o /tmp/tools/makerom.zip -d /tmp/tools/makerom_out
           find /tmp/tools/makerom_out -name makerom -type f -exec cp {} "$DEVKITARM/bin/makerom" \;
           chmod +x "$DEVKITARM/bin/bannertool" "$DEVKITARM/bin/makerom"
+          which bannertool makerom
 
       - name: Build project and CIA
         run: |
           chmod +x build.sh makeCIA.sh
           ./build.sh
           ./makeCIA.sh
+          find . -maxdepth 3 -name "*.cia"
 
       - name: Upload CIA artifact
         uses: actions/upload-artifact@v4
