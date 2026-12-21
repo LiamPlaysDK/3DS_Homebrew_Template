@@ -15,24 +15,24 @@
 typedef struct {
     int count;
     int cells[5][2];
-    u32 color;
+    u8 r, g, b;
 } PieceDef;
 
 static const PieceDef PIECES[PIECE_COUNT] = {
-    // 1-tile Wild Prism (clears the row it locks onto)
-    { 1, { {0, 0} }, C2D_Color32(255, 255, 255, 255) },
-    // 3-tile bar
-    { 3, { {-1, 0}, {0, 0}, {1, 0} }, C2D_Color32(72, 219, 251, 255) },
-    // 3-tile corner
-    { 3, { {0, 0}, {1, 0}, {0, 1} }, C2D_Color32(254, 202, 87, 255) },
-    // 5-tile plus
-    { 5, { {0, 0}, {-1, 0}, {1, 0}, {0, -1}, {0, 1} }, C2D_Color32(255, 107, 129, 255) },
-    // 5-tile U-cup
-    { 5, { {-1, 0}, {1, 0}, {-1, 1}, {0, 1}, {1, 1} }, C2D_Color32(29, 209, 161, 255) },
-    // 5-tile bridge
-    { 5, { {-1, 0}, {0, 0}, {1, 0}, {-1, 1}, {1, 1} }, C2D_Color32(162, 155, 254, 255) },
-    // 5-tile long step
-    { 5, { {-1, -1}, {-1, 0}, {0, 0}, {1, 0}, {1, 1} }, C2D_Color32(255, 159, 67, 255) }
+    /* 1-tile Wild Prism (clears the row it locks onto) */
+    { 1, { {0, 0} }, 255, 255, 255 },
+    /* 3-tile bar */
+    { 3, { {-1, 0}, {0, 0}, {1, 0} }, 72, 219, 251 },
+    /* 3-tile corner */
+    { 3, { {0, 0}, {1, 0}, {0, 1} }, 254, 202, 87 },
+    /* 5-tile plus */
+    { 5, { {0, 0}, {-1, 0}, {1, 0}, {0, -1}, {0, 1} }, 255, 107, 129 },
+    /* 5-tile U-cup */
+    { 5, { {-1, 0}, {1, 0}, {-1, 1}, {0, 1}, {1, 1} }, 29, 209, 161 },
+    /* 5-tile bridge */
+    { 5, { {-1, 0}, {0, 0}, {1, 0}, {-1, 1}, {1, 1} }, 162, 155, 254 },
+    /* 5-tile long step */
+    { 5, { {-1, -1}, {-1, 0}, {0, 0}, {1, 0}, {1, 1} }, 255, 159, 67 }
 };
 
 static u32 board[BOARD_H][BOARD_W];
@@ -51,7 +51,7 @@ static int tickCounter = 0;
 static void loadPiece(int type) {
     curType = type;
     curCount = PIECES[type].count;
-    curColor = PIECES[type].color;
+    curColor = C2D_Color32(PIECES[type].r, PIECES[type].g, PIECES[type].b, 255);
     for (int i = 0; i < curCount; i++) {
         curCells[i][0] = PIECES[type].cells[i][0];
         curCells[i][1] = PIECES[type].cells[i][1];
